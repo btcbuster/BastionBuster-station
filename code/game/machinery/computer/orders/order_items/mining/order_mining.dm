@@ -78,9 +78,6 @@
 	item_path = /obj/item/wormhole_jaunter
 	cost_per_order = 750
 
-/datum/orderable_item/mining/skeleton_key
-	item_path = /obj/item/skeleton_key
-	cost_per_order = 777
 
 /datum/orderable_item/mining/surplusnecro
 	item_path = /obj/structure/closet/crate/necropolis/surplus

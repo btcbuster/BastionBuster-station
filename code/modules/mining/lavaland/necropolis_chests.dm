@@ -13,44 +13,8 @@
 /obj/structure/closet/crate/necropolis/tendril
 	desc = "It's watching you suspiciously. You need a skeleton key to open it."
 	integrity_failure = 0 //prevents bust_open from firing
-	/// var to check if it got opened by a key
-	var/spawned_loot = FALSE
 	/// What random loot spawner our chest uses
 	var/loot_to_spawn = /obj/effect/spawner/random/mining_loot
-
-// prevents chests from being destroyed by legions and such
-/obj/structure/closet/crate/necropolis/tendril/attack_animal(mob/living/simple_animal/user, list/modifiers)
-	if(!broken && !spawned_loot)
-		return FALSE
-	return ..()
-
-/obj/structure/closet/crate/necropolis/tendril/ex_act(severity, target)
-	if(broken || spawned_loot)
-		return ..()
-
-/obj/structure/closet/crate/necropolis/tendril/move_crushed(atom/movable/pusher, force, direction)
-	if(broken || spawned_loot)
-		return ..()
-	return FALSE
-
-/obj/structure/closet/crate/necropolis/tendril/attackby(obj/item/item, mob/user, params)
-	if(!istype(item, /obj/item/skeleton_key) || spawned_loot)
-		return ..()
-	new loot_to_spawn(src)
-	spawned_loot = TRUE
-	qdel(item)
-	to_chat(user, span_notice("You disable the magic lock, revealing the loot."))
-
-/obj/structure/closet/crate/necropolis/tendril/before_open(mob/living/user, force)
-	. = ..()
-	if(!.)
-		return FALSE
-
-	if(!broken && !force && !spawned_loot)
-		balloon_alert(user, "its locked!")
-		return FALSE
-
-	return TRUE
 
 //Megafauna chests
 
@@ -140,10 +104,3 @@
 			new /obj/item/wisp_lantern(src)
 		if(3)
 			new /obj/item/prisoncube(src)
-
-/obj/item/skeleton_key
-	name = "skeleton key"
-	desc = "An artifact usually found in the hands of the natives of lavaland, which NT now holds a monopoly on."
-	icon = 'icons/obj/lavaland/artefacts.dmi'
-	icon_state = "skeleton_key"
-	w_class = WEIGHT_CLASS_SMALL

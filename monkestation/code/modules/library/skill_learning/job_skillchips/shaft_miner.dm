@@ -127,8 +127,6 @@
 
 	/mob/living/basic/mining_drone/ = list("My reliable drone!", "Bosco!", "Bosco, buddy!", "My all-purpose drone!"),
 	/obj/item/slimepotion/slime/sentience/mining/ = list("Lets upgrade Bosco!", "Time to make Bosco smarter!"),
-
-	/obj/item/skeleton_key/ = list("Skeleton key!", "Key! Time to crack a crate!", "Time for some rewards!", "Key here!"),
 	/obj/item/mining_voucher/ = list("Voucher!", "Freebie time!", "Mining voucher, time to spend it wisely!"),
 	/obj/item/wormhole_jaunter/ = list("Jaunter!", "Yeesh, never liked traveling by wormhole!", "Safe...ish wormholes!", "Saves your rear from a chasm if you keep it on you!", "Ready to open a wormhole!"),
 

@@ -524,7 +524,6 @@
 		/obj/item/survivalcapsule/luxuryelite,
 		/obj/item/survivalcapsule/bathroom,
 		/obj/item/chasm_filler,
-		/obj/item/skeleton_key,
 		/obj/item/grenade/c4/explosivecharge,
 	))
 
